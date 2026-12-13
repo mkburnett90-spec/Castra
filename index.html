@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#641b1c">
+<meta name="description" content="CASTRA — The Discipline & Victory Ledger">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>CASTRA — Discipline & Victory Ledger</title>
+<style>
+:root{--red:#651c1e;--red2:#7d2928;--red-dark:#351112;--gold:#c5a66b;--gold2:#e0c58e;--parch:#ead9b6;--ink:#2c2018;--muted:#bba77f;--line:rgba(205,174,112,.48);--panel:#481719;--bg:#211314}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--parch);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;background:linear-gradient(180deg,#351314,#241516 60%,#1e1213);box-shadow:0 0 40px #0008}
+.top{padding:18px 18px 12px;text-align:center;background:linear-gradient(135deg,#7b2928,#4a1417);border-bottom:2px solid var(--gold);position:relative}
+.laurel{color:var(--gold2);font-size:24px;letter-spacing:7px}.brand{font-size:clamp(34px,9vw,54px);letter-spacing:7px;color:#f0d9a7;text-shadow:0 2px 4px #160909}.subtitle{font:12px Arial,sans-serif;letter-spacing:2px;color:#e0c58e;margin-top:2px}.motto{font-size:11px;letter-spacing:2px;color:#cbb27e;margin-top:9px}
+main{padding:14px 14px 28px}.hero{height:205px;border:1px solid var(--gold);border-radius:7px;overflow:hidden;position:relative;background:#442020;margin-bottom:14px}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block;filter:saturate(.88)}
+.hero:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(23,10,10,.85))}
+.hero-caption{position:absolute;z-index:1;bottom:13px;left:15px;text-shadow:0 2px 5px #000}
+.hero-caption strong{display:block;font-size:26px;letter-spacing:4px;color:#f0d9a7}.hero-caption span{font:11px Arial,sans-serif;letter-spacing:2px;color:#f0dfbf}
+.section-title{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--gold2);font-size:20px;letter-spacing:3px;margin:15px 0 10px;text-align:center}
+.section-title:before,.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat,.panel,.card{background:linear-gradient(145deg,#702526,#471517);border:1px solid var(--line);border-radius:7px;box-shadow:inset 0 0 0 2px #210c0d55;padding:12px}
+.stat{text-align:center}.stat .num{font-size:30px;color:#f0d9a7}.stat .label{font:10px Arial,sans-serif;letter-spacing:1px;color:#d1bd91;text-transform:uppercase}
+.panel{margin:10px 0}.panel-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold2);letter-spacing:2px;font-size:17px;margin-bottom:10px}
+.paper{background:linear-gradient(135deg,#f0dfbd,#d7bd91);color:var(--ink);border-radius:6px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0006}
+.paper h3{margin:0 0 10px;font-size:19px;font-weight:normal;text-align:center;letter-spacing:2px}
+.order{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid #8d704533}
+.order:last-child{border:0}.order input{width:19px;height:19px;accent-color:#6b1d20;margin-top:2px;flex-shrink:0}.order label{flex:1;font-size:16px}.order small{display:block;color:#725d46;font:11px Arial,sans-serif;margin-top:2px}
+.btn{border:1px solid var(--gold);background:#6c2224;color:#f2dfb7;border-radius:5px;padding:9px 12px;font-size:13px}.btn.secondary{background:#321415}.btn.gold{background:#b28d4d;color:#241713;border-color:#e4c78f}.btn.small{padding:6px 9px;font-size:12px}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:15px}
+.nav button{min-height:74px;padding:8px 4px;background:linear-gradient(145deg,#702526,#421315);border:1px solid var(--line);border-radius:6px;color:#e8d1a2}
+.nav b{display:block;font-size:13px;letter-spacing:1px}.nav span{display:block;font:10px Arial,sans-serif;margin-top:5px;color:#c7b185}
+.view{display:none}.view.active{display:block}
+.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#d9c397}.field input,.field textarea,.field select{width:100%;padding:10px;border-radius:5px;border:1px solid #a98952;background:#f0dfbd;color:#2b1d16;min-height:40px}.field textarea{min-height:75px;resize:vertical}
+.item{padding:12px;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item-title{font-size:17px;color:#f0d9a7}.item-meta{font:11px Arial,sans-serif;color:#c4b18a;margin:5px 0 8px}.progress{height:7px;background:#241112;border-radius:8px;overflow:hidden;margin:8px 0}.progress>i{display:block;height:100%;background:#d2b273;width:0}
+.empty{text-align:center;color:#c8b58d;padding:20px 8px;font-style:italic}.muted{color:#c4b18a;font-size:12px}.hidden{display:none!important}
+.record{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.record small{color:#c4b18a}
+.footer{text-align:center;color:#cbb27e;font-size:12px;letter-spacing:3px;padding:20px 8px 10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f0dfbd;color:#2a1b14;padding:10px 16px;border-radius:6px;box-shadow:0 4px 18px #0008;z-index:20;font:13px Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(min-width:600px){main{padding:20px 24px}.hero{height:270px}.stat .num{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="laurel">❧</div><div class="brand">CASTRA</div>
+  <div class="subtitle">THE DISCIPLINE &amp; VICTORY LEDGER</div>
+  <div class="motto">SENATUS · DISCIPLINA · VICTORIA</div>
+</header>
+<main>
+<section id="dashboard" class="view active">
+  <div class="hero"><img src="camp-hero.png" alt="Roman legionary command tent, eagle standard and campfire at sunset"><div class="hero-caption"><strong>PRINCIPIA</strong><span>COMMAND DASHBOARD</span></div></div>
+  <div class="stats">
+    <div class="stat"><div class="label">Active objectives</div><div class="num" id="activeCount">0</div></div>
+    <div class="stat"><div class="label">Execution rate</div><div class="num" id="rate">—</div></div>
+    <div class="stat"><div class="label">Completed this month</div><div class="num" id="monthWins">0</div></div>
+  </div>
+  <div class="section-title">MANDATA · <span id="todayLabel"></span></div>
+  <div class="paper"><h3>Today's Orders</h3><div id="todayOrders"></div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn small" onclick="showView('commitments')">Manage commitments</button><button class="btn small" onclick="showView('objectives')">Add objective</button></div>
+  </div>
+  <div class="section-title">CONSILIUM · OBJECTIVES</div>
+  <div class="panel" id="dashObjectives"></div>
+  <div class="nav">
+    <button onclick="showView('objectives')"><b>CONSILIUM</b><span>OBJECTIVES</span></button>
+    <button onclick="showView('commitments')"><b>MANDATA</b><span>COMMITMENTS</span></button>
+    <button onclick="showView('records')"><b>TABULARIUM</b><span>HISTORY &amp; STATS</span></button>
+    <button onclick="showView('victories')"><b>VICTORIAE</b><span>BOOK OF VICTORIES</span></button>
+  </div>
+</section>
+
+<section id="objectives" class="view">
+  <div class="section-title">CONSILIUM · OBJECTIVES</div>
+  <div class="panel">
+    <div class="panel-head"><span>Establish an objective</span></div>
+    <form id="objectiveForm">
+      <div class="field"><label for="objTitle">Objective title</label><input id="objTitle" required maxlength="70" placeholder="e.g. Earn an intelligence commission"></div>
+      <div class="field"><label for="objDesc">Purpose / definition of success</label><textarea id="objDesc" placeholder="What does success look like?"></textarea></div>
+      <div class="field"><label for="objDue">Target date (optional)</label><input id="objDue" type="date"></div>
+      <button class="btn gold" type="submit">Record objective</button>
+    </form>
+  </div>
+  <div class="panel"><div class="panel-head"><span>Active objectives</span><span id="objCount" class="muted"></span></div><div id="objectiveList"></div></div>
+</section>
+
+<section id="commitments" class="view">
+  <div class="section-title">MANDATA · COMMITMENTS</div>
+  <div class="panel">
+    <div class="panel-head">Issue a commitment</div>
+    <form id="commitForm">
+      <div class="field"><label for="commitTitle">Commitment</label><input id="commitTitle" required maxlength="90" placeholder="e.g. Study for 30 minutes"></div>
+      <div class="field"><label for="commitObj">Associated objective</label><select id="commitObj"><option value="">General discipline</option></select></div>
+      <div class="field"><label for="commitFreq">Frequency</label><select id="commitFreq"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="once">One-time</option></select></div>
+      <div class="field"><label for="commitDate">Start / due date</label><input id="commitDate" type="date"></div>
+      <button class="btn gold" type="submit">Issue commitment</button>
+    </form>
+  </div>
+  <div class="panel"><div class="panel-head">Active commitments</div><div id="commitmentList"></div></div>
+</section>
+
+<section id="records" class="view">
+  <div class="section-title">TABULARIUM · RECORDS</div>
+  <div class="stats">
+    <div class="stat"><div class="label">Completed</div><div class="num" id="totalDone">0</div></div>
+    <div class="stat"><div class="label">Recorded days</div><div class="num" id="recordDays">0</div></div>
+    <div class="stat"><div class="label">This week</div><div class="num" id="weekRate">—</div></div>
+  </div>
+  <div class="panel"><div class="panel-head">Recent activity</div><div id="historyList"></div></div>
+  <div class="panel"><div class="panel-head">Data &amp; archive</div><p class="muted">Your records are stored on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p>
+    <div class="btn-row"><button class="btn gold" onclick="exportData()">Export backup</button><button class="btn" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+  </div>
+</section>
+
+<section id="victories" class="view">
+  <div class="section-title">VICTORIAE · BOOK OF VICTORIES</div>
+  <div class="panel"><p class="muted">Completed objectives are entered here as a permanent record of achievement.</p><div id="victoryList"></div></div>
+</section>
+<div class="footer">DISCIPLINA EST VICTORIA</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='castra-ledger-v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const dateLabel=(s)=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{objectives:[],commitments:[],logs:[],victories:[]}}catch(e){return{objectives:[],commitments:[],logs:[],victories:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));render();window.scrollTo(0,0)}
+function logFor(cid,day=today()){return db.logs.find(x=>x.cid===cid&&x.day===day)}
+function isDue(c,day=today()){if(day<(c.start||''))return false;if(c.freq==='once')return day===(c.start||day);if(c.freq==='daily')return true;if(c.freq==='weekly'){let d=new Date(day+'T12:00:00');return d.getDay()===1}return false}
+function dueToday(){return db.commitments.filter(c=>isDue(c))}
+function toggleCommit(cid,checked){let l=logFor(cid);if(l){l.done=checked}else db.logs.push({cid,day:today(),done:checked,at:new Date().toISOString()});save()}
+function render(){
+ const d=today();document.getElementById('todayLabel').textContent=dateLabel(d).toUpperCase();
+ document.getElementById('activeCount').textContent=db.objectives.filter(o=>!o.done).length;
+ const due=dueToday(),done=due.filter(c=>logFor(c.id)?.done).length;
+ document.getElementById('rate').textContent=due.length?Math.round(done/due.length*100)+'%':'—';
+ const month=d.slice(0,7);document.getElementById('monthWins').textContent=db.victories.filter(v=>v.day.startsWith(month)).length;
+ document.getElementById('todayOrders').innerHTML=due.length?due.map(c=>`<div class="order"><input type="checkbox" ${logFor(c.id)?.done?'checked':''} onchange="toggleCommit('${c.id}',this.checked)"><label>${esc(c.title)}<small>${esc(c.freq==='daily'?'Daily':c.freq==='weekly'?'Weekly':'One-time')}${c.oid?' · '+esc(db.objectives.find(o=>o.id===c.oid)?.title||'Objective'):''}</small></label></div>`).join(''):'<div class="empty">No orders issued for today. Add a commitment when ready.</div>';
+ const active=db.objectives.filter(o=>!o.done);
+ document.getElementById('dashObjectives').innerHTML=active.length?active.slice(0,5).map(o=>objectiveHTML(o)).join(''):'<div class="empty">No active objectives. Establish your first objective in Consilium.</div>';
+ document.getElementById('objectiveList').innerHTML=active.length?active.map(o=>objectiveHTML(o,true)).join(''):'<div class="empty">No active objectives.</div>';
+ document.getElementById('objCount').textContent=active.length+' ACTIVE';
+ document.getElementById('commitObj').innerHTML='<option value="">General discipline</option>'+active.map(o=>`<option value="${o.id}">${esc(o.title)}</option>`).join('');
+ document.getElementById('commitmentList').innerHTML=db.commitments.length?db.commitments.map(c=>`<div class="item"><div class="item-title">${esc(c.title)}</div><div class="item-meta">${c.freq.toUpperCase()} · ${c.oid?esc(db.objectives.find(o=>o.id===c.oid)?.title||'Objective'):'GENERAL DISCIPLINE'} · START ${dateLabel(c.start||d)}</div><div class="btn-row"><button class="btn small" onclick="removeCommit('${c.id}')">Retire commitment</button></div></div>`).join(''):'<div class="empty">No commitments issued.</div>';
+ const total=db.logs.filter(l=>l.done).length,days=new Set(db.logs.map(l=>l.day)).size;
+ document.getElementById('totalDone').textContent=total;document.getElementById('recordDays').textContent=days;
+ const monday=new Date();monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const weekStart=monday.toISOString().slice(0,10);
+ const weekLogs=db.logs.filter(l=>l.day>=weekStart),weekDone=weekLogs.filter(l=>l.done).length;
+ document.getElementById('weekRate').textContent=weekLogs.length?Math.round(weekDone/weekLogs.length*100)+'%':'—';
+ const recent=[...db.logs].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,30);
+ document.getElementById('historyList').innerHTML=recent.length?recent.map(l=>{let c=db.commitments.find(x=>x.id===l.cid);return `<div class="record"><span>${esc(c?.title||'Retired commitment')}<small> · ${dateLabel(l.day)}</small></span><b style="color:${l.done?'#e0c58e':'#c78b78'}">${l.done?'COMPLETED':'MISSED'}</b></div>`}).join(''):'<div class="empty">Your activity record will appear here.</div>';
+ document.getElementById('victoryList').innerHTML=db.victories.length?[...db.victories].sort((a,b)=>b.day.localeCompare(a.day)).map(v=>`<div class="item"><div class="item-title">✦ ${esc(v.title)}</div><div class="item-meta">${dateLabel(v.day)}</div>${v.desc?`<div class="muted">${esc(v.desc)}</div>`:''}</div>`).join(''):'<div class="empty">No victories recorded yet. Complete an objective to enter it here.</div>';
+}
+function objectiveHTML(o,actions=false){let linked=db.commitments.filter(c=>c.oid===o.id);let n=linked.reduce((a,c)=>a+db.logs.filter(l=>l.cid===c.id&&l.done).length,0);return `<div class="item"><div class="item-title">${esc(o.title)}</div><div class="item-meta">${o.due?'TARGET '+dateLabel(o.due):'NO TARGET DATE'} · ${linked.length} COMMITMENT${linked.length===1?'':'S'}</div>${o.desc?`<div class="muted">${esc(o.desc)}</div>`:''}${actions?`<div class="btn-row" style="margin-top:9px"><button class="btn small gold" onclick="completeObjective('${o.id}')">Record victory</button><button class="btn small" onclick="editObjective('${o.id}')">Edit</button><button class="btn small secondary" onclick="deleteObjective('${o.id}')">Delete</button></div>`:''}</div>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('objectiveForm').addEventListener('submit',e=>{e.preventDefault();db.objectives.push({id:uid(),title:document.getElementById('objTitle').value.trim(),desc:document.getElementById('objDesc').value.trim(),due:document.getElementById('objDue').value,done:false,created:today()});e.target.reset();save();toast('Objective recorded')});
+document.getElementById('commitForm').addEventListener('submit',e=>{e.preventDefault();db.commitments.push({id:uid(),title:document.getElementById('commitTitle').value.trim(),oid:document.getElementById('commitObj').value,freq:document.getElementById('commitFreq').value,start:document.getElementById('commitDate').value||today()});e.target.reset();save();toast('Commitment issued')});
+function removeCommit(id){if(!confirm('Retire this commitment? Its historical records will remain.'))return;db.commitments=db.commitments.filter(c=>c.id!==id);save()}
+function deleteObjective(id){if(!confirm('Delete this objective? Associated commitments will become general commitments.'))return;db.objectives=db.objectives.filter(o=>o.id!==id);db.commitments.forEach(c=>{if(c.oid===id)c.oid=''});save()}
+function editObjective(id){let o=db.objectives.find(x=>x.id===id);let t=prompt('Objective title',o.title);if(t===null)return;let desc=prompt('Purpose / definition of success',o.desc||'');if(desc===null)return;o.title=t.trim()||o.title;o.desc=desc;save()}
+function completeObjective(id){let o=db.objectives.find(x=>x.id===id);if(!confirm('Record "'+o.title+'" as a victory?'))return;o.done=true;db.victories.push({id:uid(),title:o.title,desc:o.desc,day:today()});save();toast('Victory entered in the ledger')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='castra-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.objectives)||!Array.isArray(x.commitments)||!Array.isArray(x.logs)||!Array.isArray(x.victories))throw Error();if(!confirm('Replace current CAStra records with this backup?'))return;db=x;save();toast('Backup restored')}catch(err){alert('That backup file is not valid.')}e.target.value=''});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
